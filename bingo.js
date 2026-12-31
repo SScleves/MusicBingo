@@ -42,10 +42,12 @@ var Bingo = (function () {
   function cardHtml(round, cardNo, cls) {
     var cells = makeCard(round, cardNo);
     return '<div class="grid">' + cells.map(function (si, pos) {
-      if (si < 0) return '<div class="cell free ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '"><i class="em">⭐</i><b>FREE</b></div>';
-      var l = label(round, round.songs[si]);
-      var e = round.songs[si].e;
-      return '<div class="cell ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '">' + (e ? '<i class="em">' + e + "</i>" : "") + "<b>" + esc(l.main) + "</b><span>" + esc(l.sub) + "</span></div>";
+      var c = cls ? cls(pos, si) : "";
+      if (si < 0) return '<div class="cell free ' + c + '" data-pos="' + pos + '"><i class="em">⭐</i><span class="cap"><b>FREE</b></span></div>';
+      var s = round.songs[si], l = label(round, s);
+      return '<div class="cell ' + (s.img ? "hasimg " : "") + c + '" data-pos="' + pos + '"' + (s.img ? ' style="background-image:url(&quot;' + esc(s.img) + '&quot;)"' : "") + ">" +
+        (s.img ? "" : '<i class="em">' + (s.e || "🎵") + "</i>") +
+        '<span class="cap"><b>' + esc(l.main) + "</b><span>" + esc(l.sub) + "</span></span></div>";
     }).join("") + "</div>";
   }
   return { makeCard: makeCard, wonLines: wonLines, label: label, cardHtml: cardHtml, esc: esc };
