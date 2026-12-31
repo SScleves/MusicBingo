@@ -10,8 +10,9 @@ a { color: #ffd166; }
 .cardno { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
 .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .cell { aspect-ratio: 1 / 1; background: #231f36; border: 1px solid #4a4466; border-radius: 6px; padding: 3px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: pointer; }
-.cell b { font-size: clamp(8px, 2.5vw, 14px); line-height: 1.1; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
+.cell b { font-size: clamp(8px, 2.25vw, 14px); line-height: 1.1; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
 .cell span { font-size: clamp(7px, 2vw, 11px); opacity: .7; margin-top: 2px; line-height: 1.1; overflow-wrap: anywhere; }
+.cell .em { font-style: normal; font-size: clamp(14px, 5.5vw, 30px); line-height: 1.1; }
 .cell.on, .cell.free { background: #ef476f; border-color: #ef476f; }
 .cell.played { background: #06a77d; border-color: #06a77d; }
 .cell.line { outline: 3px solid #ffd166; }
@@ -37,6 +38,7 @@ section { margin-bottom: 22px; }
 .sheet h2 { margin: 0 0 4mm; font-size: 16pt; display: flex; justify-content: space-between; }
 .sheet .cell { background: #fff; border: 1px solid #000; border-radius: 0; cursor: default; }
 .sheet .cell b { font-size: 11pt; } .sheet .cell span { font-size: 8pt; opacity: 1; }
+.sheet .cell .em { font-size: 22pt; }
 .sheet .cell.free { background: #ddd; }
 .sheet .grid { gap: 0; }
 @media print {

@@ -42,9 +42,10 @@ var Bingo = (function () {
   function cardHtml(round, cardNo, cls) {
     var cells = makeCard(round, cardNo);
     return '<div class="grid">' + cells.map(function (si, pos) {
-      if (si < 0) return '<div class="cell free ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '"><b>FREE</b></div>';
+      if (si < 0) return '<div class="cell free ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '"><i class="em">⭐</i><b>FREE</b></div>';
       var l = label(round, round.songs[si]);
-      return '<div class="cell ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '"><b>' + esc(l.main) + "</b><span>" + esc(l.sub) + "</span></div>";
+      var e = round.songs[si].e;
+      return '<div class="cell ' + (cls ? cls(pos, si) : "") + '" data-pos="' + pos + '">' + (e ? '<i class="em">' + e + "</i>" : "") + "<b>" + esc(l.main) + "</b><span>" + esc(l.sub) + "</span></div>";
     }).join("") + "</div>";
   }
   return { makeCard: makeCard, wonLines: wonLines, label: label, cardHtml: cardHtml, esc: esc };
