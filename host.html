@@ -33,7 +33,8 @@
       <b>Songs: <span id="count"></span></b>
       <button class="btn" id="reset">Reset round</button>
     </div>
-    <p class="small"><a id="pl" target="spotify">Open this round's Spotify playlist</a> and play it on shuffle, or press Play on a song here to open just that one. Tap a row to tick the song as played.</p>
+    <p><a id="pl" class="play" target="spotify" style="display:inline-block;text-decoration:none;padding:10px 14px;border-radius:8px;background:#1db954;color:#000;font-weight:700">Open the playlist in Spotify</a></p>
+    <p class="small">Play it on shuffle. Tap a row here to tick the song as played.</p>
     <div class="msg" id="last"></div>
     <ol class="songs" id="songs"></ol>
   </section>
@@ -69,7 +70,7 @@
     document.getElementById("songs").innerHTML = round.songs.map(function (s, i) {
       var l = Bingo.label(round, s);
       var sub = round.mode === "screen" ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
-      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span><a class="play" target="spotify" href="' + link(s) + '">Play</a></li>';
+      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span></li>';
     }).join("");
     var last = document.getElementById("last");
     if (p.length) { var ll = Bingo.label(round, round.songs[p[p.length - 1]]); last.style.display = ""; last.textContent = "Last ticked (no. " + p.length + "): " + ll.main + (ll.sub ? " · " + ll.sub : ""); }
@@ -109,8 +110,7 @@
   document.getElementById("songs").onclick = function (e) {
     var li = e.target.closest("li"); if (!li) return;
     var i = +li.getAttribute("data-i"), p = played(), at = p.indexOf(i);
-    if (e.target.closest("a.play")) { if (at < 0) p.push(i); }   // Play also ticks it
-    else if (at >= 0) p.splice(at, 1); else p.push(i);
+    if (at >= 0) p.splice(at, 1); else p.push(i);
     localStorage.setItem(key(), JSON.stringify(p)); draw();
   };
   document.getElementById("reset").onclick = function () {
