@@ -72,3 +72,4 @@ h1 { font-size: 26px; font-weight: 900; letter-spacing: .5px; background: linear
 .cell .em.yr { font-size: clamp(13px, 5vw, 30px); font-weight: 900; margin-top: 18%; color: #ffd166; letter-spacing: -.5px; }
 .cell .em.yr.es { color: #ff7aa2; }
 .sheet .cell .em.yr { font-size: 20pt; color: #000; }
+.tabs[hidden] { display: none; }

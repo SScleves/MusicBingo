@@ -5,6 +5,8 @@
 - Players (the card): https://sscleves.github.io/MusicBingo/
 - Host: https://sscleves.github.io/MusicBingo/host.html
 - Printable cards: https://sscleves.github.io/MusicBingo/print.html
+One game: films, TV themes and the year-end number ones (English 1980 to 2025, Spanish 2000 to 2025) are mixed on the same cards, 102 songs.
+
 - Spotify playlist (Movie & TV Bingo): https://open.spotify.com/playlist/7d6pcLknylV2uDzTl5jEx0
 - Spotify playlist (Classics, English 1980 to 2025): https://open.spotify.com/playlist/2vZNgZZM8qtVdteuPZSBeG
 - Spotify playlist (Classics, Español 2000 to 2025): https://open.spotify.com/playlist/5KsA7GhReRPA7HgXX0nqYo

@@ -9,7 +9,7 @@
 <body>
 <main>
   <h1>Music Bingo: Host</h1>
-  <div class="tabs" id="tabs"></div>
+  <div class="tabs" id="tabs" hidden></div>
 
   <section>
     <div class="bar">
@@ -36,6 +36,7 @@
     <p id="pl"></p>
     <p class="small">Play it on shuffle. Tap a row here to tick the song as played.</p>
     <div class="msg" id="last"></div>
+    <input id="find" placeholder="Find a song, film or artist" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;padding:10px;border-radius:8px;border:1px solid #4a4466;background:#14121f;color:inherit">
     <ol class="songs" id="songs"></ol>
   </section>
 
@@ -57,7 +58,7 @@
   function played() { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } }
   function link(s) {
     if (s.id) return "https://open.spotify.com/track/" + s.id;
-    return "https://open.spotify.com/search/" + encodeURIComponent([s.s && round.mode === "screen" ? s.s : "", s.t, s.a || ""].join(" ").trim());
+    return "https://open.spotify.com/search/" + encodeURIComponent([s.s || "", s.t, s.a || ""].join(" ").trim());
   }
   function draw() {
     localStorage.setItem("mb.host.round", round.id);
@@ -72,7 +73,7 @@
     document.getElementById("count").textContent = p.length + " of " + round.songs.length + " played";
     document.getElementById("songs").innerHTML = round.songs.map(function (s, i) {
       var l = Bingo.label(round, s);
-      var sub = round.mode === "screen" ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
+      var sub = s.s ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
       return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span></li>';
     }).join("");
     var last = document.getElementById("last");
@@ -114,11 +115,16 @@
     var id = e.target.getAttribute("data-r"); if (!id) return;
     round = ROUNDS.find(function (r) { return r.id === id; }); draw();
   };
+  function filt() {
+    var q = document.getElementById("find").value.trim().toLowerCase();
+    [].forEach.call(document.querySelectorAll("#songs li"), function (li) { li.style.display = !q || li.textContent.toLowerCase().indexOf(q) >= 0 ? "" : "none"; });
+  }
+  document.getElementById("find").oninput = filt;
   document.getElementById("songs").onclick = function (e) {
     var li = e.target.closest("li"); if (!li) return;
     var i = +li.getAttribute("data-i"), p = played(), at = p.indexOf(i);
     if (at >= 0) p.splice(at, 1); else p.push(i);
-    localStorage.setItem(key(), JSON.stringify(p)); draw();
+    localStorage.setItem(key(), JSON.stringify(p)); document.getElementById("find").value = ""; draw();
   };
   document.getElementById("reset").onclick = function () {
     if (window.confirm("Untick all songs in " + round.name + "?")) { localStorage.removeItem(key()); draw(); }

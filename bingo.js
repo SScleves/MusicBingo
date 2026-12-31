@@ -36,7 +36,7 @@ var Bingo = (function () {
     return LINES.filter(function (l) { return l.cells.every(hit); });
   }
   function label(round, s) {
-    return round.mode === "screen" ? { main: s.s, sub: s.t } : { main: s.t, sub: s.a || "" };
+    return s.s ? { main: s.s, sub: s.t } : { main: s.t, sub: s.a || "" };
   }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function cardHtml(round, cardNo, cls) {

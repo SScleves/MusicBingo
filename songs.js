@@ -124,3 +124,15 @@ var ROUNDS = [
   }
 ];
 if (typeof module !== "undefined") module.exports = ROUNDS;
+
+// One game: films, TV and the year-end number ones all on the same cards.
+// "Happy" is in both lists; it stays once, as the Despicable Me 2 square.
+ROUNDS = [{
+  id: "all", name: "Music Bingo",
+  playlists: [
+    { name: "Movies & TV", url: ROUNDS[0].playlist },
+    { name: "English 1980 to 2025", url: ROUNDS[1].playlists[0].url },
+    { name: "Español 2000 to 2025", url: ROUNDS[1].playlists[1].url }
+  ],
+  songs: ROUNDS[0].songs.concat(ROUNDS[1].songs.filter(function (s) { return !(s.t === "Happy" && s.y === 2014); }))
+}];
