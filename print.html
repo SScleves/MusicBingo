@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Bingo: Printable cards</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main style="max-width:none">
+  <div class="noprint" style="max-width:640px;margin:0 auto 12px">
+    <h1>Printable cards</h1>
+    <div class="tabs" id="tabs"></div>
+    <p>Cards 1 to <input type="number" id="n" value="8" min="1" max="200"> <button class="btn" id="go">Make</button> <button class="btn" id="print">Print</button></p>
+    <p class="small">One card per page. Paper cards are numbered from 1; phones get numbers from 1000, so they never clash. The host checks paper cards by the same number.</p>
+  </div>
+  <div id="out"></div>
+</main>
+<script src="songs.js"></script>
+<script src="bingo.js"></script>
+<script>
+(function () {
+  var round = ROUNDS[0];
+  function draw() {
+    document.getElementById("tabs").innerHTML = ROUNDS.map(function (r) {
+      return '<button data-r="' + r.id + '" class="' + (r === round ? "on" : "") + '">' + Bingo.esc(r.name) + "</button>";
+    }).join("");
+    var n = Math.min(200, Math.max(1, parseInt(document.getElementById("n").value, 10) || 8)), h = "";
+    for (var i = 1; i <= n; i++) h += '<div class="sheet"><h2><span>Music Bingo: ' + Bingo.esc(round.name) + "</span><span>Card " + i + "</span></h2>" + Bingo.cardHtml(round, i) + "</div>";
+    document.getElementById("out").innerHTML = h;
+  }
+  document.getElementById("tabs").onclick = function (e) {
+    var id = e.target.getAttribute("data-r"); if (!id) return;
+    round = ROUNDS.find(function (r) { return r.id === id; }); draw();
+  };
+  document.getElementById("go").onclick = draw;
+  document.getElementById("print").onclick = function () { window.print(); };
+  draw();
+})();
+</script>
+</body>
+</html>

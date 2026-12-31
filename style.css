@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #14121f; color: #f3f1fa; }
+main { max-width: 640px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 20px; margin: 4px 0 10px; }
+a { color: #ffd166; }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.tabs button, .btn { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #4a4466; background: #231f36; color: inherit; cursor: pointer; }
+.tabs button.on { background: #ffd166; color: #14121f; border-color: #ffd166; font-weight: 700; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.cardno { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.cell { aspect-ratio: 1 / 1; background: #231f36; border: 1px solid #4a4466; border-radius: 6px; padding: 3px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.cell b { font-size: clamp(8px, 2.5vw, 14px); line-height: 1.1; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
+.cell span { font-size: clamp(7px, 2vw, 11px); opacity: .7; margin-top: 2px; line-height: 1.1; overflow-wrap: anywhere; }
+.cell.on, .cell.free { background: #ef476f; border-color: #ef476f; }
+.cell.played { background: #06a77d; border-color: #06a77d; }
+.cell.line { outline: 3px solid #ffd166; }
+.msg { margin: 10px 0; padding: 10px; border-radius: 8px; background: #231f36; font-size: 15px; }
+.msg.win { background: #ffd166; color: #14121f; font-weight: 700; }
+.msg.no { background: #5a2333; }
+.small { font-size: 13px; opacity: .75; }
+input[type=number], input[type=text] { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #4a4466; background: #0e0c17; color: inherit; width: 110px; }
+ol.songs { list-style: none; padding: 0; margin: 0; }
+ol.songs li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #2c2744; cursor: pointer; }
+ol.songs li.played { background: #0f3b30; }
+ol.songs li .n { width: 26px; opacity: .6; text-align: right; }
+ol.songs li .txt { flex: 1; }
+ol.songs li .txt span { display: block; font-size: 13px; opacity: .7; }
+ol.songs li .tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #4a4466; display: flex; align-items: center; justify-content: center; }
+ol.songs li.played .tick { background: #06a77d; border-color: #06a77d; }
+ol.songs li a.play { text-decoration: none; padding: 6px 10px; border-radius: 8px; background: #1db954; color: #000; font-weight: 700; }
+#qr svg { background: #fff; border-radius: 8px; max-width: 220px; height: auto; }
+section { margin-bottom: 22px; }
+
+/* print page */
+.sheet { background: #fff; color: #000; padding: 10mm; margin: 0 auto 12px; width: 190mm; }
+.sheet h2 { margin: 0 0 4mm; font-size: 16pt; display: flex; justify-content: space-between; }
+.sheet .cell { background: #fff; border: 1px solid #000; border-radius: 0; cursor: default; }
+.sheet .cell b { font-size: 11pt; } .sheet .cell span { font-size: 8pt; opacity: 1; }
+.sheet .cell.free { background: #ddd; }
+.sheet .grid { gap: 0; }
+@media print {
+  body { background: #fff; } .noprint { display: none !important; } main { max-width: none; padding: 0; }
+  .sheet { page-break-after: always; margin: 0; width: auto; }
+}

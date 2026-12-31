@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Bingo: Host</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Music Bingo: Host</h1>
+  <div class="tabs" id="tabs"></div>
+
+  <section>
+    <div class="bar">
+      <b>Check a card</b>
+      <span><input type="number" id="chk" min="1" max="9999" placeholder="card no."> <button class="btn" id="chkbtn">Check</button></span>
+    </div>
+    <div id="verdict"></div>
+    <div id="chkcard"></div>
+  </section>
+
+  <section>
+    <div class="bar">
+      <b>Songs: <span id="count"></span></b>
+      <button class="btn" id="reset">Reset round</button>
+    </div>
+    <p class="small"><a id="pl" target="spotify">Open this round's Spotify playlist</a> and play it on shuffle, or press Play on a song here to open just that one. Tap a row to tick the song as played.</p>
+    <ol class="songs" id="songs"></ol>
+  </section>
+
+  <section>
+    <b>Players join here</b>
+    <p><a id="joinurl"></a></p>
+    <div id="qr"></div>
+    <p class="small"><a href="print.html">Printable cards</a></p>
+  </section>
+</main>
+<script src="songs.js"></script>
+<script src="bingo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function () {
+  var round = ROUNDS.find(function (r) { return r.id === localStorage.getItem("mb.host.round"); }) || ROUNDS[0];
+  var checking = null;
+  function key() { return "mb.played." + round.id; }
+  function played() { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } }
+  function link(s) {
+    if (s.id) return "https://open.spotify.com/track/" + s.id;
+    return "https://open.spotify.com/search/" + encodeURIComponent([s.s && round.mode === "screen" ? s.s : "", s.t, s.a || ""].join(" ").trim());
+  }
+  function draw() {
+    localStorage.setItem("mb.host.round", round.id);
+    document.getElementById("tabs").innerHTML = ROUNDS.map(function (r) {
+      return '<button data-r="' + r.id + '" class="' + (r === round ? "on" : "") + '">' + Bingo.esc(r.name) + "</button>";
+    }).join("");
+    var pl = document.getElementById("pl"); pl.style.display = round.playlist ? "" : "none"; pl.href = round.playlist || "#";
+    var p = played();
+    document.getElementById("count").textContent = p.length + " of " + round.songs.length + " played";
+    document.getElementById("songs").innerHTML = round.songs.map(function (s, i) {
+      var l = Bingo.label(round, s);
+      var sub = round.mode === "screen" ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
+      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? "✓" : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span><a class="play" target="spotify" href="' + link(s) + '">Play</a></li>';
+    }).join("");
+    drawCheck();
+  }
+  function drawCheck() {
+    var v = document.getElementById("verdict"), c = document.getElementById("chkcard");
+    if (!checking) { v.innerHTML = ""; c.innerHTML = ""; return; }
+    var p = played(), cells = Bingo.makeCard(round, checking);
+    var hit = function (pos) { return cells[pos] < 0 || p.indexOf(cells[pos]) >= 0; };
+    var lines = Bingo.wonLines(hit), inLine = {};
+    lines.forEach(function (l) { l.cells.forEach(function (x) { inLine[x] = 1; }); });
+    var n = cells.filter(function (si) { return si >= 0 && p.indexOf(si) >= 0; }).length;
+    if (n === 24) v.innerHTML = '<div class="msg win">Card ' + checking + ": FULL CARD, valid.</div>";
+    else if (lines.length) v.innerHTML = '<div class="msg win">Card ' + checking + ": BINGO, valid. " + lines.map(function (l) { return l.name; }).join(", ") + " (" + n + " of 24 played)</div>";
+    else v.innerHTML = '<div class="msg no">Card ' + checking + ": no line yet (" + n + " of 24 played)</div>";
+    c.innerHTML = Bingo.cardHtml(round, checking, function (pos) { return (hit(pos) ? "played " : "") + (inLine[pos] ? "line" : ""); });
+  }
+  document.getElementById("tabs").onclick = function (e) {
+    var id = e.target.getAttribute("data-r"); if (!id) return;
+    round = ROUNDS.find(function (r) { return r.id === id; }); draw();
+  };
+  document.getElementById("songs").onclick = function (e) {
+    var li = e.target.closest("li"); if (!li) return;
+    var i = +li.getAttribute("data-i"), p = played(), at = p.indexOf(i);
+    if (e.target.closest("a.play")) { if (at < 0) p.push(i); }   // Play also ticks it
+    else if (at >= 0) p.splice(at, 1); else p.push(i);
+    localStorage.setItem(key(), JSON.stringify(p)); draw();
+  };
+  document.getElementById("reset").onclick = function () {
+    if (window.confirm("Untick all songs in " + round.name + "?")) { localStorage.removeItem(key()); draw(); }
+  };
+  function check() { var n = parseInt(document.getElementById("chk").value, 10); checking = n >= 1 ? n : null; drawCheck(); }
+  document.getElementById("chkbtn").onclick = check;
+  document.getElementById("chk").onkeydown = function (e) { if (e.key === "Enter") check(); };
+
+  var join = location.href.replace(/host\.html.*$/, "");
+  var a = document.getElementById("joinurl"); a.href = join; a.textContent = join;
+  if (typeof qrcode === "function") { var q = qrcode(0, "M"); q.addData(join); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 3 }); }
+  draw();
+})();
+</script>
+</body>
+</html>

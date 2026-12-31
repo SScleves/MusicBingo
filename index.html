@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Bingo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Music Bingo</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar">
+    <div>Card <span class="cardno" id="cardno"></span></div>
+    <button class="btn" id="clear">Clear marks</button>
+  </div>
+  <div id="card"></div>
+  <div class="msg" id="msg"></div>
+  <p class="small">Tap a square when you hear it. A full row, column or diagonal wins: shout BINGO and tell the host your card number. The middle square is free.</p>
+  <p class="small">Card number: <input type="number" id="setno" min="1" max="9999"> <button class="btn" id="setbtn">Use this card</button></p>
+</main>
+<script src="songs.js"></script>
+<script src="bingo.js"></script>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var cardNo = parseInt(qs.get("card") || localStorage.getItem("mb.card"), 10);
+  if (!(cardNo >= 1 && cardNo <= 9999)) cardNo = 1000 + Math.floor(Math.random() * 9000);
+  localStorage.setItem("mb.card", cardNo);
+  var round = ROUNDS.find(function (r) { return r.id === (qs.get("round") || localStorage.getItem("mb.round")); }) || ROUNDS[0];
+
+  function key() { return "mb.marks." + round.id + "." + cardNo; }
+  function marks() { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } }
+
+  function draw() {
+    localStorage.setItem("mb.round", round.id);
+    document.getElementById("tabs").innerHTML = ROUNDS.map(function (r) {
+      return '<button data-r="' + r.id + '" class="' + (r === round ? "on" : "") + '">' + Bingo.esc(r.name) + "</button>";
+    }).join("");
+    document.getElementById("cardno").textContent = cardNo;
+    document.getElementById("setno").value = cardNo;
+    var m = marks();
+    var hit = function (pos) { return pos === 12 || m.indexOf(pos) >= 0; };
+    var lines = Bingo.wonLines(hit), inLine = {};
+    lines.forEach(function (l) { l.cells.forEach(function (c) { inLine[c] = 1; }); });
+    document.getElementById("card").innerHTML = Bingo.cardHtml(round, cardNo, function (pos) {
+      return (hit(pos) ? "on " : "") + (inLine[pos] ? "line" : "");
+    });
+    var msg = document.getElementById("msg");
+    if (m.length >= 24) { msg.className = "msg win"; msg.textContent = "FULL CARD! Shout BINGO. Card " + cardNo; }
+    else if (lines.length) { msg.className = "msg win"; msg.textContent = "BINGO! " + lines.length + " line" + (lines.length > 1 ? "s" : "") + ". Tell the host: card " + cardNo; }
+    else { msg.className = "msg"; msg.textContent = m.length + " of 24 marked"; }
+  }
+  document.getElementById("tabs").onclick = function (e) {
+    var id = e.target.getAttribute("data-r"); if (!id) return;
+    round = ROUNDS.find(function (r) { return r.id === id; }); draw();
+  };
+  document.getElementById("card").onclick = function (e) {
+    var c = e.target.closest(".cell"); if (!c) return;
+    var pos = +c.getAttribute("data-pos"); if (pos === 12) return;
+    var m = marks(), i = m.indexOf(pos);
+    if (i >= 0) m.splice(i, 1); else m.push(pos);
+    localStorage.setItem(key(), JSON.stringify(m)); draw();
+  };
+  document.getElementById("clear").onclick = function () { localStorage.removeItem(key()); draw(); };
+  document.getElementById("setbtn").onclick = function () {
+    var n = parseInt(document.getElementById("setno").value, 10);
+    if (n >= 1 && n <= 9999) { cardNo = n; localStorage.setItem("mb.card", n); draw(); }
+  };
+  draw();
+})();
+</script>
+</body>
+</html>
