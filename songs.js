@@ -5,54 +5,8 @@
 // button opens a Spotify search for the song.
 var ROUNDS = [
   {
-    id: "ohw", name: "One Hit Wonders", mode: "song",
-    playlist: "https://open.spotify.com/playlist/7vuIvWhQT6HEyeaPGwOYpq",
-    songs: [
-      { t: "Macarena", a: "Los Del Rio", id: "4Y6cDd4EPHcEbiUKdyvNwM" },
-      { t: "Torn", a: "Natalie Imbruglia", id: "1Jaah2tmN9Hv81A87KZ1MU" },
-      { t: "Kung Fu Fighting", a: "Carl Douglas", id: "7K8QsHbmUpSX37oOCL4e2g" },
-      { t: "Dragostea Din Tei", a: "O-Zone", id: "52Zr0sinhWTCRrQhRRY4EP" },
-      { t: "My Sharona", a: "The Knack", id: "69c6RP870A6VFj6nLdGS4U" },
-      { t: "Mambo No. 5", a: "Lou Bega", id: "6x4tKaOzfNJpEJHySoiJcs" },
-      { t: "Somebody That I Used to Know", a: "Gotye", id: "62oaDoBveZxvZb94ziiMXi" },
-      { t: "99 Luftballons", a: "Nena", id: "2IJftBfq7pJ43tfnOR0RB3" },
-      { t: "Jump Around", a: "House of Pain", id: "6JymsaWDHk2Yj4e0yNBIFH" },
-      { t: "Saturday Night", a: "Whigfield", id: "7DRm8WnYYJcNgovTZVZDwl" },
-      { t: "Spirit in the Sky", a: "Norman Greenbaum", id: "1RrdiG35aqA1mjceM2Wm90" },
-      { t: "Teenage Dirtbag", a: "Wheatus", id: "7HYeWt67UHZELHCY0SrJ3E" },
-      { t: "Lambada", a: "Kaoma", id: "6xepovPqjvrkEw9Y5AMmTm" },
-      { t: "I'm Too Sexy", a: "Right Said Fred", id: "1MQrMQwfqjgOjXEUaN9AMd" },
-      { t: "Play That Funky Music", a: "Wild Cherry", id: "5uuJruktM9fMdN9Va0DUMl" },
-      { t: "Cotton Eye Joe", a: "Rednex", id: "06hsdMbBxWGqBO0TV0Zrkf" },
-      { t: "Bad Day", a: "Daniel Powter", id: "0mUyMawtxj1CJ76kn9gIZK" },
-      { t: "Mickey", a: "Toni Basil", id: "5b6v3PGTEXnOEh4hy9aPhS" },
-      { t: "What Is Love", a: "Haddaway", id: "7JkZ2hQdDonRURJjlMuh8q" },
-      { t: "The Ketchup Song (Aserejé)", a: "Las Ketchup", id: "6NG2IIXZfC5Notpz0GIODU" },
-      { t: "It's Raining Men", a: "The Weather Girls", id: "5g6nzsOxwxdoj6sqAl0NXB" },
-      { t: "Tubthumping", a: "Chumbawamba", id: "6RQwM7V8963c1WSmvGEoHu" },
-      { t: "Crazy", a: "Gnarls Barkley", id: "1vxw6aYJls2oq3gW0DujAo" },
-      { t: "Scatman", a: "Scatman John", id: "623rRTKwGmgjH6sjE9uWLh" },
-      { t: "In the Summertime", a: "Mungo Jerry", id: "2uzlv8PjqsVvF1DhEahyhy" },
-      { t: "Blue (Da Ba Dee)", a: "Eiffel 65", id: "4GewRLEiI4BDTQsoH8BRVV" },
-      { t: "Return of the Mack", a: "Mark Morrison", id: "3jDdpx9PMlfMBS5tOBHFm9" },
-      { t: "The Safety Dance", a: "Men Without Hats", id: "5ZpDiWqCG93McsnuHu9uCR" },
-      { t: "Freed from Desire", a: "Gala", id: "3u5N55tHf7hXATSQrjBh2q" },
-      { t: "I'm Gonna Be (500 Miles)", a: "The Proclaimers", id: "67iAlVNDDdddxqSD2EZhFs" },
-      { t: "Informer", a: "Snow", id: "2LjiPAQOVazT8sRyXL3XRs" },
-      { t: "Ring My Bell", a: "Anita Ward", id: "2BEArHIJsI5fxYEpCZv2sF" },
-      { t: "Coco Jamboo", a: "Mr. President", id: "1vXB0If9PfpM5mcTShrQQU" },
-      { t: "Groove Is in the Heart", a: "Deee-Lite", id: "2He3NOyqtLNE3RQPpeDdSb" },
-      { t: "Black Velvet", a: "Alannah Myles", id: "1KU5EHSz04JhGg3rReGJ0N" },
-      { t: "Bailando", a: "Paradisio", id: "6PwbVXIomkvk4YcafiOc6i" },
-      { t: "Unbelievable", a: "EMF", id: "5ldF5swpvjqRftEUGHXfrQ" },
-      { t: "The Rhythm of the Night", a: "Corona", id: "5UCPOJs8VJARoIX6acKRuJ" },
-      { t: "Pumped Up Kicks", a: "Foster the People", id: "7w87IxuO7BDcJ3YUqCyMTT" },
-      { t: "Sugar, Sugar", a: "The Archies", id: "3iSws76HjaU7k49EqJVTfF" }
-    ]
-  },
-  {
     id: "screen", name: "Movies & TV", mode: "screen",
-    playlist: "https://open.spotify.com/playlist/6dom47wU0xYuFTl4SsUmod",
+    playlist: "https://open.spotify.com/playlist/7d6pcLknylV2uDzTl5jEx0",
     songs: [
       { s: "The A-Team", t: "Theme", id: "3zcJ0RmsppfmRvKRxzcbNi" },
       { s: "The Lord of the Rings", t: "Concerning Hobbits", a: "Howard Shore", id: "644es5aYPJghtZLjM1rmSP" },
@@ -81,19 +35,11 @@ var ROUNDS = [
       { s: "Titanic", t: "My Heart Will Go On", a: "Céline Dion", id: "33LC84JgLvK2KuW43MfaNq" },
       { s: "Game of Thrones", t: "Main Title", a: "Ramin Djawadi", id: "0M9QjRGZhvqJATvgQS4Hob" },
       { s: "The Pink Panther", t: "Theme", a: "Henry Mancini", id: "0juPSJLFnLFim7BK6VzTes" },
-      { s: "Dirty Dancing", t: "(I've Had) The Time of My Life", a: "Bill Medley & Jennifer Warnes", id: "6W7ztLBiRzBN46ZaPAcQ0F" },
-      { s: "La Casa de Papel", t: "Bella Ciao", a: "Manu Pilas", id: "3ISMDCuo2KDOC64nXz0Vah" },
       { s: "Stranger Things", t: "Main Theme", a: "Kyle Dixon & Michael Stein", id: "0kwuKfWntoGh0EWyYb7Mpf" },
-      { s: "The Bodyguard", t: "I Will Always Love You", a: "Whitney Houston", id: "4eHbdreAnSOrDDsFfc4Fpm" },
       { s: "Beverly Hills Cop", t: "Axel F", a: "Harold Faltermeyer", id: "4QGYzN1eTPaQOaP3hMUUBi" },
       { s: "The Simpsons", t: "Theme", id: "7tfHoogy2kSg1R1ZeZZJF1" },
-      { s: "Peaky Blinders", t: "Red Right Hand", a: "Nick Cave & The Bad Seeds", id: "2m00UKm7wLk8SxHQTyBRFj" },
       { s: "Pulp Fiction", t: "Misirlou", a: "Dick Dale", id: "1ZZ45sLJAeOMpmW807hIm8" },
-      { s: "Footloose", t: "Footloose", a: "Kenny Loggins", id: "2vz1CsL5WBsbpBcwgboTAw" },
-      { s: "Men in Black", t: "Men in Black", a: "Will Smith", id: "3Dq2FHZ73hBUG815MoapQu" },
-      { s: "Dangerous Minds", t: "Gangsta's Paradise", a: "Coolio", id: "1DIXPcTDzTj8ZMHt3PDt8p" },
-      { s: "The X-Files", t: "Theme", a: "Mark Snow", id: "4th0mPYPuZUs564oCu5I1U" },
-      { s: "Toy Story", t: "You've Got a Friend in Me", a: "Randy Newman", id: "3iCoKAaMZq9OF4mtx4rN6g" }
+      { s: "The X-Files", t: "Theme", a: "Mark Snow", id: "4th0mPYPuZUs564oCu5I1U" }
     ]
   }
 ];
