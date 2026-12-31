@@ -22,10 +22,19 @@
 
   <section>
     <div class="bar">
+      <b>Scoreboard</b>
+      <span><input type="text" id="tname" placeholder="team name" style="width:130px"> <input type="number" id="tcard" min="1" max="9999" placeholder="card no."> <button class="btn" id="tadd">Add team</button></span>
+    </div>
+    <div id="teams"></div>
+  </section>
+
+  <section>
+    <div class="bar">
       <b>Songs: <span id="count"></span></b>
       <button class="btn" id="reset">Reset round</button>
     </div>
     <p class="small"><a id="pl" target="spotify">Open this round's Spotify playlist</a> and play it on shuffle, or press Play on a song here to open just that one. Tap a row to tick the song as played.</p>
+    <div class="msg" id="last"></div>
     <ol class="songs" id="songs"></ol>
   </section>
 
@@ -60,9 +69,21 @@
     document.getElementById("songs").innerHTML = round.songs.map(function (s, i) {
       var l = Bingo.label(round, s);
       var sub = round.mode === "screen" ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
-      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? "✓" : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span><a class="play" target="spotify" href="' + link(s) + '">Play</a></li>';
+      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span><a class="play" target="spotify" href="' + link(s) + '">Play</a></li>';
     }).join("");
-    drawCheck();
+    var last = document.getElementById("last");
+    if (p.length) { var ll = Bingo.label(round, round.songs[p[p.length - 1]]); last.style.display = ""; last.textContent = "Last ticked (no. " + p.length + "): " + ll.main + (ll.sub ? " · " + ll.sub : ""); }
+    else last.style.display = "none";
+    drawTeams(); drawCheck();
+  }
+  function teams() { try { return JSON.parse(localStorage.getItem("mb.teams")) || []; } catch (e) { return []; } }
+  function saveTeams(t) { localStorage.setItem("mb.teams", JSON.stringify(t)); }
+  function teamOf(card) { return teams().find(function (t) { return t.card === card; }); }
+  function drawTeams() {
+    var t = teams().slice().sort(function (a, b) { return b.wins.length - a.wins.length; });
+    document.getElementById("teams").innerHTML = t.length ? '<ol class="songs">' + t.map(function (x) {
+      return '<li data-card="' + x.card + '"><span class="txt">' + Bingo.esc(x.name) + "<span>card " + x.card + (x.wins.length ? " · " + x.wins.map(Bingo.esc).join(", ") : "") + '</span></span><b style="font-size:22px">' + x.wins.length + '</b><button class="btn" data-act="minus">−</button><button class="btn" data-act="del">✕</button></li>';
+    }).join("") + "</ol>" : '<p class="small">Add each team with its card number. A valid bingo can then be recorded with one tap.</p>';
   }
   function drawCheck() {
     var v = document.getElementById("verdict"), c = document.getElementById("chkcard");
@@ -75,6 +96,10 @@
     if (n === 24) v.innerHTML = '<div class="msg win">Card ' + checking + ": FULL CARD, valid.</div>";
     else if (lines.length) v.innerHTML = '<div class="msg win">Card ' + checking + ": BINGO, valid. " + lines.map(function (l) { return l.name; }).join(", ") + " (" + n + " of 24 played)</div>";
     else v.innerHTML = '<div class="msg no">Card ' + checking + ": no line yet (" + n + " of 24 played)</div>";
+    if (n === 24 || lines.length) {
+      var tm = teamOf(checking), what = n === 24 ? "full card" : "line";
+      v.innerHTML += '<p><button class="btn" id="rec" data-what="' + what + '">Record ' + what + " for " + Bingo.esc(tm ? tm.name : "card " + checking) + "</button></p>";
+    }
     c.innerHTML = Bingo.cardHtml(round, checking, function (pos) { return (hit(pos) ? "played " : "") + (inLine[pos] ? "line" : ""); });
   }
   document.getElementById("tabs").onclick = function (e) {
@@ -90,6 +115,28 @@
   };
   document.getElementById("reset").onclick = function () {
     if (window.confirm("Untick all songs in " + round.name + "?")) { localStorage.removeItem(key()); draw(); }
+  };
+  document.getElementById("verdict").onclick = function (e) {
+    if (e.target.id !== "rec") return;
+    var t = teams(), tm = t.find(function (x) { return x.card === checking; });
+    if (!tm) { tm = { name: "Card " + checking, card: checking, wins: [] }; t.push(tm); }
+    tm.wins.push(round.name + " " + e.target.getAttribute("data-what"));
+    saveTeams(t); drawTeams(); e.target.textContent = "Recorded ✓"; e.target.disabled = true;
+  };
+  document.getElementById("tadd").onclick = function () {
+    var name = document.getElementById("tname").value.trim(), card = parseInt(document.getElementById("tcard").value, 10);
+    if (!name || !(card >= 1)) return;
+    var t = teams(), tm = t.find(function (x) { return x.card === card; });
+    if (tm) tm.name = name; else t.push({ name: name, card: card, wins: [] });
+    saveTeams(t); document.getElementById("tname").value = ""; document.getElementById("tcard").value = ""; drawTeams(); drawCheck();
+  };
+  document.getElementById("teams").onclick = function (e) {
+    var act = e.target.getAttribute("data-act"), li = e.target.closest("li"); if (!act || !li) return;
+    var card = +li.getAttribute("data-card"), t = teams(), i = t.findIndex(function (x) { return x.card === card; });
+    if (i < 0) return;
+    if (act === "minus") t[i].wins.pop();
+    else if (window.confirm("Remove " + t[i].name + " from the scoreboard?")) t.splice(i, 1);
+    saveTeams(t); drawTeams();
   };
   function check() { var n = parseInt(document.getElementById("chk").value, 10); checking = n >= 1 ? n : null; drawCheck(); }
   document.getElementById("chkbtn").onclick = check;
