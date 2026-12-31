@@ -96,7 +96,7 @@
     var n = cells.filter(function (si) { return si >= 0 && p.indexOf(si) >= 0; }).length;
     if (n === 24) v.innerHTML = '<div class="msg win">Card ' + checking + ": FULL CARD, valid.</div>";
     else if (lines.length) v.innerHTML = '<div class="msg win">Card ' + checking + ": BINGO, valid. " + lines.map(function (l) { return l.name; }).join(", ") + " (" + n + " of 24 played)</div>";
-    else v.innerHTML = '<div class="msg no">Card ' + checking + ": no line yet (" + n + " of 24 played)</div>";
+    else v.innerHTML = '<div class="msg no">Card ' + checking + ": no line yet. " + n + " of this card's 24 songs are ticked as played in your list below. What the team tapped on their phone does not count; only the songs you tick do.</div>";
     if (n === 24 || lines.length) {
       var tm = teamOf(checking), what = n === 24 ? "full card" : "line";
       v.innerHTML += '<p><button class="btn" id="rec" data-what="' + what + '">Record ' + what + " for " + Bingo.esc(tm ? tm.name : "card " + checking) + "</button></p>";
