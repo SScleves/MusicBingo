@@ -74,7 +74,7 @@
     document.getElementById("songs").innerHTML = round.songs.map(function (s, i) {
       var l = Bingo.label(round, s);
       var sub = s.s ? [s.t, s.a].filter(Boolean).join(", ") : l.sub;
-      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span></li>';
+      return '<li data-i="' + i + '" class="' + (p.indexOf(i) >= 0 ? "played" : "") + '"><span class="n">' + (i + 1) + '</span><span class="tick">' + (p.indexOf(i) >= 0 ? p.indexOf(i) + 1 : "") + '</span><span class="txt">' + Bingo.esc(l.main) + "<span>" + Bingo.esc(sub) + '</span></span><a class="play" target="spotify" href="' + link(s) + '" title="Open this song in Spotify">▶</a></li>';
     }).join("");
     var last = document.getElementById("last");
     if (p.length) { var ll = Bingo.label(round, round.songs[p[p.length - 1]]); last.style.display = ""; last.textContent = "Last ticked (no. " + p.length + "): " + ll.main + (ll.sub ? " · " + ll.sub : ""); }
@@ -121,6 +121,7 @@
   }
   document.getElementById("find").oninput = filt;
   document.getElementById("songs").onclick = function (e) {
+    if (e.target.closest("a")) return;
     var li = e.target.closest("li"); if (!li) return;
     var i = +li.getAttribute("data-i"), p = played(), at = p.indexOf(i);
     if (at >= 0) p.splice(at, 1); else p.push(i);
