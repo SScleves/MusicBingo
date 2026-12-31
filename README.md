@@ -6,6 +6,8 @@
 - Host: https://sscleves.github.io/MusicBingo/host.html
 - Printable cards: https://sscleves.github.io/MusicBingo/print.html
 - Spotify playlist (Movie & TV Bingo): https://open.spotify.com/playlist/7d6pcLknylV2uDzTl5jEx0
+- Spotify playlist (Classics, English 1980 to 2025): https://open.spotify.com/playlist/2vZNgZZM8qtVdteuPZSBeG
+- Spotify playlist (Classics, Español 2000 to 2025): https://open.spotify.com/playlist/5KsA7GhReRPA7HgXX0nqYo
 
 ## How a game runs
 

@@ -46,7 +46,7 @@ var Bingo = (function () {
       if (si < 0) return '<div class="cell free ' + c + '" data-pos="' + pos + '"><i class="em">⭐</i><span class="cap"><b>FREE</b></span></div>';
       var s = round.songs[si], l = label(round, s);
       return '<div class="cell ' + (s.img ? "hasimg " : "") + c + '" data-pos="' + pos + '"' + (s.img ? ' style="background-image:url(&quot;' + esc(s.img) + '&quot;)"' : "") + ">" +
-        (s.img ? "" : '<i class="em">' + (s.e || "🎵") + "</i>") +
+        (s.img ? "" : s.y ? '<i class="em yr ' + (s.lang || "") + '">' + s.y + "</i>" : '<i class="em">' + (s.e || "🎵") + "</i>") +
         '<span class="cap"><b>' + esc(l.main) + "</b><span>" + esc(l.sub) + "</span></span></div>";
     }).join("") + "</div>";
   }
